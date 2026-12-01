@@ -56,3 +56,11 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+
+## Week 3, Day 12: SQL and Python
+
+- `sql/data-quality.sql` has five queries that find data problems in `shop.db`, one for each rule (orders without customers, shared emails, bad quantities, negative stock and orders without items).
+- `python_basics/` has my Python practice files.
+- `src/profile_validator.py` is the Python version of my profile validator. It returns whether a user has notifications turned on, and `False` when `settings` or `notifications` is missing.
+
+Run the validator with `python src/profile_validator.py`.
