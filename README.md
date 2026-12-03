@@ -64,3 +64,15 @@ from agent import run_agent
 - `src/profile_validator.py` is the Python version of my profile validator. It returns whether a user has notifications turned on, and `False` when `settings` or `notifications` is missing.
 
 Run the validator with `python src/profile_validator.py`.
+
+## Week 3, Day 13: pytest
+
+Run all the tests with `pytest` from the project root.
+
+- `tests/test_pytest_basics.py`: code-along practice from the pytest video.
+- `tests/test_profile_validator.py`: tests for `is_notified`, one case for each situation, including a missing `settings` and a missing `notifications`.
+- `tests/test_profile_validator1.py`: same as `tests/test_profile_validator.py`but for this the code is parameterized.
+- `tests/test_api.py`: checks that `GET /products` returns 200 with a total above zero, and that the first product has a name and a price.
+- `tests/test_cart.py`: checks that a product can be added to a cart and that a missing quantity is rejected. The `cart` fixture creates a cart and deletes it afterwards.
+- `tests/test_shop_data.py`: checks the shop database against five data rules. Four of these fail on purpose (see the pull request).
+- `tests/conftest.py`: the shared `cart` and `db` fixtures.
