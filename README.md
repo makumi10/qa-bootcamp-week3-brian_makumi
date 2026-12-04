@@ -76,3 +76,10 @@ Run all the tests with `pytest` from the project root.
 - `tests/test_cart.py`: checks that a product can be added to a cart and that a missing quantity is rejected. The `cart` fixture creates a cart and deletes it afterwards.
 - `tests/test_shop_data.py`: checks the shop database against five data rules. Four of these fail on purpose (see the pull request).
 - `tests/conftest.py`: the shared `cart` and `db` fixtures.
+
+## Week 3, Day 14: AI evaluation
+
+- `tests/test_agent.py` contains regression tests for the mock support agent.
+- `experiments/test_chatbot_rules.py` contains today's chatbot rule-check experiment.
+
+Run the regression tests with `pytest` and today's experiments with `pytest experiments/`.
