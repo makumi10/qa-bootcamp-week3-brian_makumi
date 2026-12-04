@@ -83,3 +83,50 @@ Run all the tests with `pytest` from the project root.
 - `experiments/test_chatbot_rules.py` contains today's chatbot rule-check experiment.
 
 Run the regression tests with `pytest` and today's experiments with `pytest experiments/`.
+
+## Week 3 Day 15: Week 3 Capstone
+
+## Running the tests
+
+Run the regression tests from the project root:
+
+```bash
+pytest
+```
+
+To see why tests are marked as expected failures, run:
+
+```bash
+pytest -rx
+```
+
+The regression suite covers:
+
+- `tests/test_agent.py` checks the support agent’s tool calls, arguments, resulting order statuses, and number of steps.
+- `tests/test_api.py` checks the products API endpoint.
+- `tests/test_capstone_agent.py` checks the capstone agent cases’ permitted actions and resulting order states.
+- `tests/test_capstone_api.py` checks adding a product with a quantity to a cart and rejecting an add request without a quantity.
+- `tests/test_cart.py` checks cart operations, including the missing-quantity case.
+- `tests/test_main.py` and `tests/test_setup.py` check the application and its setup.
+- `tests/test_profile_validator.py` and `tests/test_profile_validator_1.py` check the profile validator.
+- `tests/test_shop_data.py` checks data-integrity rules in the shop database.
+
+## Expected failures
+
+The expected failures document known defects; they are not ordinary test failures.
+
+In `tests/test_agent.py`, the support agent makes incorrect tool calls when asked to cancel delivered order `2002` or check the status of order `1003`. When asked to refund order `2001`, it sends the refund amount as text (`"80"`) instead of a number. The affected checks also verify the resulting order statuses and whether the agent takes more steps than accepted.
+
+In `tests/test_capstone_agent.py`, the delivered-order `2002` case is expected to fail because the agent issues a refund and changes the order status to `refunded` instead of cancelling the order.
+
+Four checks in `tests/test_shop_data.py` are expected to fail because the database contains orders with nonexistent customers, duplicate customer email addresses, quantities below 1, and orders without items.
+
+These known-defect tests use `strict=True`. If a marked test starts passing, pytest reports it as a failure so the marker can be reviewed and removed if the defect has been fixed.
+
+## Chatbot evaluation experiments
+
+The chatbot evaluation experiments are separate from the regression suite. Run them from the project root with:
+
+```bash
+pytest experiments/
+```
